@@ -1,0 +1,20 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run JavaFX App",
+            "request": "launch",
+            "mainClass": "App",
+            "vmArgs": "--module-path \"C:/Windows/javafx-sdk-27/lib\" --add-modules javafx.controls,javafx.fxml,javafx.web --enable-native-access=javafx.graphics"
+        },
+        {
+            "type": "java",
+            "name": "Launch Main",
+            "request": "launch",
+            "mainClass": "main.java.Main",
+            "vmArgs": "--module-path \"C:/Windows/javafx-sdk-27/lib\" --add-modules javafx.controls,javafx.fxml,javafx.web --enable-native-access=javafx.graphics"
+        }
+    ]
+}
