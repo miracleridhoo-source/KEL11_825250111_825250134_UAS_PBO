@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" styleClass="page-shell" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.MenuFxController" stylesheets="@css/style.css">
+    <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/></padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="page-header">
+            <StackPane styleClass="icon-badge" minWidth="52.0" minHeight="52.0" maxWidth="52.0" maxHeight="52.0"><ImageView fitWidth="28" fitHeight="28" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/menu_green.png"/></image></ImageView></StackPane>
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Data Menu Minuman" styleClass="page-title"/>
+                <Label text="Kelola daftar minuman, kategori, dan harga yang tersedia di Teaji." styleClass="page-subtitle" wrapText="true"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox spacing="14.0" styleClass="form-panel" prefWidth="340.0" minWidth="300.0" maxWidth="360.0" alignment="TOP_LEFT">
+                    <children>
+                        <Label text="Form minuman" styleClass="card-title"/>
+                <VBox spacing="5.0"><Label text="ID" styleClass="field-heading"/><TextField fx:id="idField" promptText="Otomatis dari database" editable="false"/></VBox>
+                <VBox spacing="5.0"><Label text="Minuman" styleClass="field-heading"/><TextField fx:id="minumanField" promptText="Nama minuman" /></VBox>
+                <VBox spacing="5.0"><Label text="Ukuran" styleClass="field-heading"/><TextField fx:id="ukuranField" promptText="Satuan" /></VBox>
+                <VBox spacing="5.0"><Label text="Harga (Rp)" styleClass="field-heading"/><TextField fx:id="hargaField" promptText="Contoh: 28000" /></VBox>
+                        <Separator/>
+                        <Button text="Tambah" styleClass="button-primary" onAction="#submit" maxWidth="Infinity"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/plus_white.png"/></image></ImageView></graphic></Button>
+                        <HBox spacing="10.0">
+                            <Button text="Ubah" styleClass="button-outline" onAction="#update" maxWidth="Infinity" HBox.hgrow="ALWAYS"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/edit_green.png"/></image></ImageView></graphic></Button>
+                            <Button text="Hapus" styleClass="button-danger" onAction="#delete" maxWidth="Infinity" HBox.hgrow="ALWAYS"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/trash_red.png"/></image></ImageView></graphic></Button>
+                        </HBox>
+                    </children>
+                </VBox>
+        <TableView fx:id="minumanTable" styleClass="data-table" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" minWidth="360.0">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            <placeholder><Label text="Belum ada data untuk ditampilkan" styleClass="hint-text"/></placeholder>
+            <columns>
+                <TableColumn maxWidth="70.0" text="ID"><cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory></TableColumn>
+                <TableColumn  text="Minuman"><cellValueFactory><PropertyValueFactory property="nama"/></cellValueFactory></TableColumn>
+                <TableColumn  text="Kategori"><cellValueFactory><PropertyValueFactory property="kategori"/></cellValueFactory></TableColumn>
+                <TableColumn maxWidth="110.0" text="Ukuran"><cellValueFactory><PropertyValueFactory property="ukuran"/></cellValueFactory></TableColumn>
+                <TableColumn fx:id="hargaColumn" maxWidth="130.0" text="Harga"><cellValueFactory><PropertyValueFactory property="harga"/></cellValueFactory></TableColumn>
+            </columns>
+        </TableView>
+            </children>
+        </HBox>
+    </children>
+</VBox>

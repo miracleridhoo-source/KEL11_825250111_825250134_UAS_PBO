@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox prefHeight="760.0" prefWidth="1280.0" minHeight="620.0" minWidth="960.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" stylesheets="@css/style.css" fx:controller="main.java.controller.MainFxController">
+    <children>
+        <VBox styleClass="sidebar" prefWidth="250.0" minWidth="250.0" maxWidth="250.0">
+            <padding><Insets bottom="16.0" left="14.0" right="14.0" top="18.0"/></padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <padding><Insets top="2.0" bottom="14.0" left="6.0" right="6.0"/></padding>
+                    <ImageView fitWidth="42.0" fitHeight="42.0" preserveRatio="true"><image><Image url="@images/logo_teaji.png"/></image></ImageView>
+                    <VBox spacing="1.0">
+                        <Label text="TEAJI" styleClass="sidebar-brand"/>
+                        <Label text="Tea Ordering System" styleClass="sidebar-caption"/>
+                    </VBox>
+                </HBox>
+                <Separator/>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="sidebar-scroll" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox spacing="4.0">
+                            <padding><Insets top="10.0" bottom="6.0"/></padding>
+                            <Label text="Menu utama" styleClass="sidebar-section"/>
+                        <Button text="Dashboard" maxWidth="Infinity" styleClass="sidebar-button" onAction="#showDashboard"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/dashboard_white.png"/></image></ImageView></graphic></Button>
+                        <Button text="Menu &amp; Pemesanan" maxWidth="Infinity" styleClass="sidebar-button" onAction="#showOrder"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/order_white.png"/></image></ImageView></graphic></Button>
+                        <Button text="Member" maxWidth="Infinity" styleClass="sidebar-button" onAction="#showMember"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/member_white.png"/></image></ImageView></graphic></Button>
+                        <Button text="Reward" maxWidth="Infinity" styleClass="sidebar-button" onAction="#showReward"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/reward_white.png"/></image></ImageView></graphic></Button>
+                            <Region prefHeight="8.0"/>
+                            <Label text="Pengelolaan" styleClass="sidebar-section"/>
+                        <Button text="Data Seller" maxWidth="Infinity" styleClass="sidebar-button" onAction="#showSeller"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/seller_white.png"/></image></ImageView></graphic></Button>
+                        <Button text="Data Menu" maxWidth="Infinity" styleClass="sidebar-button" onAction="#showMenu"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/menu_white.png"/></image></ImageView></graphic></Button>
+                        <Button text="Riwayat Transaksi" maxWidth="Infinity" styleClass="sidebar-button" onAction="#showHistory"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/history_white.png"/></image></ImageView></graphic></Button>
+                        <Button text="Invoice / Struk" maxWidth="Infinity" styleClass="sidebar-button" onAction="#showInvoice"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/invoice_white.png"/></image></ImageView></graphic></Button>
+                        <Button text="Laporan Penjualan" maxWidth="Infinity" styleClass="sidebar-button" onAction="#showSalesReport"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/report_white.png"/></image></ImageView></graphic></Button>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+                <Separator/>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="user-card">
+                    <StackPane styleClass="user-avatar"><ImageView fitWidth="18" fitHeight="18" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/user_green.png"/></image></ImageView></StackPane>
+                    <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                        <Label text="Masuk sebagai" styleClass="sidebar-caption"/>
+                        <Label fx:id="loggedUser" text="Seller" styleClass="logged-user" wrapText="true"/>
+                    </VBox>
+                </HBox>
+                <Region prefHeight="8.0"/>
+                        <Button text="Keluar" maxWidth="Infinity" styleClass="sidebar-button, sidebar-logout" onAction="#logout"><graphic><ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/logout_white.png"/></image></ImageView></graphic></Button>
+            </children>
+        </VBox>
+        <VBox HBox.hgrow="ALWAYS" styleClass="page-shell">
+            <children>
+                <HBox alignment="CENTER_LEFT" styleClass="topbar" spacing="10.0">
+                    <children>
+                        <Label text="MinumanTeaji" styleClass="topbar-title"/>
+                        <Label text="/  Point of Sale" styleClass="topbar-sub"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/leaf_green.png"/></image></ImageView>
+                        <Label text="Tea time, anytime" styleClass="topbar-sub"/>
+                    </children>
+                </HBox>
+                <TabPane fx:id="mainTabPane" VBox.vgrow="ALWAYS" tabClosingPolicy="ALL_TABS"/>
+            </children>
+        </VBox>
+    </children>
+</HBox>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" styleClass="page-shell" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.InvoiceFxController" stylesheets="@css/style.css">
+    <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/></padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="page-header">
+            <StackPane styleClass="icon-badge" minWidth="52.0" minHeight="52.0" maxWidth="52.0" maxHeight="52.0"><ImageView fitWidth="28" fitHeight="28" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/invoice_green.png"/></image></ImageView></StackPane>
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Invoice &amp; Struk" styleClass="page-title"/>
+                <Label text="Cari pesanan berdasarkan Order ID, tampilkan struk, lalu cetak langsung." styleClass="page-subtitle" wrapText="true"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox spacing="14.0" styleClass="form-panel" prefWidth="340.0" minWidth="300.0" maxWidth="360.0" alignment="TOP_LEFT">
+                    <children>
+                        <Label text="Cari pesanan" styleClass="card-title"/>
+                <VBox spacing="5.0"><Label text="Order ID" styleClass="field-heading"/><TextField fx:id="orderIdField" promptText="Contoh: ORD-..." /></VBox>
+                <VBox spacing="5.0"><Label text="No. Invoice" styleClass="field-heading"/><TextField fx:id="receiptField" promptText="Terisi otomatis setelah struk ditampilkan" /></VBox>
+                        <Separator/>
+                        <Button text="Tampilkan Struk" styleClass="button-outline" onAction="#preview" maxWidth="Infinity"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/search_green.png"/></image></ImageView></graphic></Button>
+                        <Button text="Cetak Struk" styleClass="button-primary" onAction="#print" maxWidth="Infinity"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/print_white.png"/></image></ImageView></graphic></Button>
+                    </children>
+                </VBox>
+                <VBox spacing="8.0" HBox.hgrow="ALWAYS" minWidth="360.0">
+                    <children>
+                        <Label text="Pratinjau struk" styleClass="card-title"/>
+                        <TextArea fx:id="invoicePreview" editable="false" styleClass="receipt-area" VBox.vgrow="ALWAYS" promptText="Pratinjau struk akan tampil di sini..."/>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>

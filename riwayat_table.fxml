@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" styleClass="page-shell" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.HistoryFxController" stylesheets="@css/style.css">
+    <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/></padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="page-header">
+            <StackPane styleClass="icon-badge" minWidth="52.0" minHeight="52.0" maxWidth="52.0" maxHeight="52.0"><ImageView fitWidth="28" fitHeight="28" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/history_green.png"/></image></ImageView></StackPane>
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Riwayat Transaksi" styleClass="page-title"/>
+                <Label text="Cari dan tinjau transaksi yang sudah tersimpan di sistem." styleClass="page-subtitle" wrapText="true"/>
+            </VBox>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="toolbar-card">
+            <children>
+                <ImageView fitWidth="18" fitHeight="18" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/search_gray.png"/></image></ImageView>
+                <TextField fx:id="searchField" promptText="Cari berdasarkan kode order, contoh: ORD-..." prefWidth="360.0" HBox.hgrow="ALWAYS" maxWidth="480.0"/>
+                <Button text="Cari" styleClass="button-primary" onAction="#search" ><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/search_white.png"/></image></ImageView></graphic></Button>
+                <Button text="Refresh" styleClass="button-outline" onAction="#refresh" ><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/refresh_green.png"/></image></ImageView></graphic></Button>
+            </children>
+        </HBox>
+        <TableView fx:id="historyTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            <placeholder><Label text="Belum ada transaksi tersimpan" styleClass="hint-text"/></placeholder>
+            <columns>
+                <TableColumn text="ID" maxWidth="70.0"><cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory></TableColumn>
+                <TableColumn text="Order ID"><cellValueFactory><PropertyValueFactory property="orderID"/></cellValueFactory></TableColumn>
+                <TableColumn text="Receipt"><cellValueFactory><PropertyValueFactory property="receiptNo"/></cellValueFactory></TableColumn>
+                <TableColumn text="Tanggal"><cellValueFactory><PropertyValueFactory property="tanggal"/></cellValueFactory></TableColumn>
+                <TableColumn fx:id="totalColumn" text="Total" maxWidth="160.0"><cellValueFactory><PropertyValueFactory property="total"/></cellValueFactory></TableColumn>
+            </columns>
+        </TableView>
+    </children>
+</VBox>

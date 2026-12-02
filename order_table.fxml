@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.OrderFxController" stylesheets="@css/style.css" prefWidth="1180.0" prefHeight="760.0" styleClass="page-shell">
+    <top>
+        <VBox spacing="6.0" styleClass="order-header">
+            <padding><Insets top="18.0" right="24.0" bottom="16.0" left="24.0"/></padding>
+            <children>
+                <Label text="Pilih minuman favoritmu" styleClass="order-title"/>
+                <Label text="Pilih cabang terlebih dahulu, lalu pilih menu dan selesaikan pesanan." styleClass="order-subtitle"/>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <padding><Insets top="6.0"/></padding>
+                    <ImageView fitWidth="20" fitHeight="20" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/store_gold.png"/></image></ImageView>
+                    <Label text="Cabang" styleClass="field-heading"/>
+                    <ComboBox fx:id="branchComboBox" prefWidth="380.0" minWidth="240.0" promptText="Pilih lokasi cabang Teazzi"/>
+                    <Label fx:id="branchInfoLabel" text="Cabang wajib dipilih sebelum memesan." styleClass="order-subtitle" wrapText="true" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <SplitPane fx:id="orderContent" dividerPositions="0.62" disable="true">
+            <items>
+                <VBox spacing="12.0" styleClass="menu-browser" minWidth="420.0">
+                    <padding><Insets top="16.0" right="12.0" bottom="16.0" left="20.0"/></padding>
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <Label text="Menu Teaji" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <ComboBox fx:id="categoryComboBox" prefWidth="220.0" promptText="Kategori"/>
+                        </HBox>
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                            <content>
+                                <VBox fx:id="menuCards" spacing="14.0" styleClass="menu-card-container">
+                                    <padding><Insets top="4.0" right="8.0" bottom="12.0" left="2.0"/></padding>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </VBox>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="360.0" prefWidth="420.0">
+                    <content>
+                        <VBox spacing="14.0" styleClass="order-side-panel">
+                            <padding><Insets top="16.0" right="20.0" bottom="20.0" left="8.0"/></padding>
+                            <children>
+                                <VBox spacing="10.0" styleClass="side-card">
+                                    <children>
+                                        <Label text="Custom minuman" styleClass="card-title"/>
+                                        <HBox spacing="12.0" alignment="CENTER_LEFT" styleClass="selected-drink-panel">
+                                            <children>
+                                                <ImageView fx:id="selectedDrinkImage" fitWidth="72.0" fitHeight="72.0" preserveRatio="true"/>
+                                                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                    <Label fx:id="selectedDrinkLabel" text="Belum ada minuman dipilih" styleClass="drink-name" wrapText="true"/>
+                                                    <Label fx:id="selectedPriceLabel" text="Pilih minuman dari katalog" styleClass="drink-price"/>
+                                                    <Label fx:id="recommendationLabel" text="Rekomendasi topping akan tampil di sini." styleClass="drink-recommendation" wrapText="true"/>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <GridPane hgap="10.0" vgap="10.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                                                <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                                            </columnConstraints>
+                                            <children>
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0"><Label text="Ukuran" styleClass="field-heading"/><ComboBox fx:id="sizeComboBox" maxWidth="Infinity" promptText="Pilih ukuran"/></VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0"><Label text="Jumlah cup" styleClass="field-heading"/><Spinner fx:id="quantitySpinner" editable="true" maxWidth="Infinity"/></VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1"><Label text="Sugar level" styleClass="field-heading"/><ComboBox fx:id="sugarComboBox" maxWidth="Infinity"/></VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1"><Label text="Honey level" styleClass="field-heading"/><ComboBox fx:id="honeyComboBox" maxWidth="Infinity"/></VBox>
+                                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2"><Label text="Ice level" styleClass="field-heading"/><ComboBox fx:id="iceComboBox" maxWidth="Infinity"/></VBox>
+                                            </children>
+                                        </GridPane>
+                                        <Label text="Honey level hanya untuk kategori Honey Series, sugar level untuk kategori lainnya." styleClass="hint-text" wrapText="true"/>
+                                        <Label text="Topping  •  Rp 8.000 / topping" styleClass="field-heading"/>
+                                        <VBox fx:id="toppingBox" spacing="8.0" styleClass="topping-panel"/>
+                                        <Button text="Tambahkan ke Keranjang" onAction="#addToCart" styleClass="button-primary" maxWidth="Infinity"><graphic><ImageView fitWidth="18" fitHeight="18" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/cart_white.png"/></image></ImageView></graphic></Button>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="10.0" styleClass="side-card">
+                                    <children>
+                                        <Label text="Keranjang pesanan" styleClass="card-title"/>
+                                        <ListView fx:id="cartListView" prefHeight="190.0" minHeight="120.0">
+                                            <placeholder>
+                                                <VBox alignment="CENTER" spacing="6.0">
+                                                    <ImageView fitWidth="96.0" fitHeight="78.0" preserveRatio="true"><image><Image url="@images/empty_cart.png"/></image></ImageView>
+                                                    <Label text="Keranjang masih kosong" styleClass="drink-name"/>
+                                                    <Label text="Pilih minuman dari katalog untuk memulai." styleClass="hint-text"/>
+                                                </VBox>
+                                            </placeholder>
+                                        </ListView>
+                                        <HBox spacing="10.0">
+                                            <Button text="Perbarui Item" onAction="#updateCartItem" styleClass="button-outline" maxWidth="Infinity" HBox.hgrow="ALWAYS"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/edit_green.png"/></image></ImageView></graphic></Button>
+                                            <Button text="Hapus Item" onAction="#removeFromCart" styleClass="button-danger" maxWidth="Infinity" HBox.hgrow="ALWAYS"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/trash_red.png"/></image></ImageView></graphic></Button>
+                                        </HBox>
+                                        <Label text="Pilih item di keranjang untuk mengubah ukuran, gula, madu, es, atau topping melalui form custom minuman di atas, lalu tekan Perbarui Item." styleClass="hint-text" wrapText="true"/>
+                                        <HBox alignment="CENTER_LEFT" styleClass="cart-total-box">
+                                            <Label text="Total" styleClass="field-heading"/>
+                                            <Region HBox.hgrow="ALWAYS"/>
+                                            <Label fx:id="cartTotalLabel" text="Rp 0 • 0 cup" styleClass="cart-total"/>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="10.0" styleClass="side-card">
+                                    <children>
+                                        <Label text="Pelanggan &amp; pembayaran" styleClass="card-title"/>
+                                        <CheckBox fx:id="memberCheckBox" text="Pelanggan member"/>
+                                        <HBox spacing="8.0">
+                                            <TextField fx:id="phoneField" promptText="Nomor telepon member" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                            <Button text="Cari" onAction="#findMember" styleClass="button-secondary"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/search_green.png"/></image></ImageView></graphic></Button>
+                                        </HBox>
+                                        <Label fx:id="memberInfoLabel" text="Pelanggan non-member" styleClass="member-info" wrapText="true"/>
+                                        <VBox fx:id="rewardBox" spacing="8.0" visible="false" managed="false">
+                                            <children>
+                                                <Label fx:id="rewardInfoLabel" text="" styleClass="hint-text" wrapText="true"/>
+                                                <HBox fx:id="claimRewardBox" spacing="8.0" visible="false" managed="false" alignment="CENTER_LEFT">
+                                                    <ComboBox fx:id="claimRewardComboBox" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                                    <Button text="Klaim" onAction="#claimMemberReward" styleClass="button-checkout"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/reward_white.png"/></image></ImageView></graphic></Button>
+                                                </HBox>
+                                                <Label fx:id="useRewardLabel" text="Reward yang sudah diklaim (opsional)" styleClass="field-heading" visible="false" managed="false"/>
+                                                <ComboBox fx:id="useRewardComboBox" maxWidth="Infinity" visible="false" managed="false"/>
+                                                <Button fx:id="useRewardButton" text="Gunakan Reward" onAction="#useMemberReward" styleClass="button-secondary" maxWidth="Infinity" visible="false" managed="false"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/reward_green.png"/></image></ImageView></graphic></Button>
+                                            </children>
+                                        </VBox>
+                                        <TextField fx:id="customerNameField" promptText="Nama pelanggan (non-member)"/>
+                                        <Label text="Metode pembayaran" styleClass="field-heading"/>
+                                        <ComboBox fx:id="paymentComboBox" maxWidth="Infinity"/>
+                                        <TextField fx:id="cashField" promptText="Uang diterima (opsional, bisa diisi di pop up)"/>
+                                        <Button text="Selesaikan Pesanan &amp; Tampilkan Struk" onAction="#checkout" styleClass="button-checkout" maxWidth="Infinity"><graphic><ImageView fitWidth="18" fitHeight="18" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/check_white.png"/></image></ImageView></graphic></Button>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

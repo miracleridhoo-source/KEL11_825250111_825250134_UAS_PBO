@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18.0" styleClass="page-shell" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.MemberFxController" stylesheets="@css/style.css">
+    <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/></padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="page-header">
+            <StackPane styleClass="icon-badge" minWidth="52.0" minHeight="52.0" maxWidth="52.0" maxHeight="52.0"><ImageView fitWidth="28" fitHeight="28" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/member_green.png"/></image></ImageView></StackPane>
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Data Member" styleClass="page-title"/>
+                <Label text="Kelola pelanggan terdaftar dan pantau jumlah stamp mereka." styleClass="page-subtitle" wrapText="true"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox spacing="14.0" styleClass="form-panel" prefWidth="340.0" minWidth="300.0" maxWidth="360.0" alignment="TOP_LEFT">
+                    <children>
+                        <Label text="Form member" styleClass="card-title"/>
+                <VBox spacing="5.0"><Label text="ID" styleClass="field-heading"/><TextField fx:id="idField" promptText="Otomatis dari database" editable="false"/></VBox>
+                <VBox spacing="5.0"><Label text="Nama" styleClass="field-heading"/><TextField fx:id="nameField" promptText="Nama lengkap member" /></VBox>
+                <VBox spacing="5.0"><Label text="No. HP" styleClass="field-heading"/><TextField fx:id="phoneField" promptText="Contoh: 081234567890" /></VBox>
+                        <Separator/>
+                        <Button text="Tambah" styleClass="button-primary" onAction="#submit" maxWidth="Infinity"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/plus_white.png"/></image></ImageView></graphic></Button>
+                        <HBox spacing="10.0">
+                            <Button text="Ubah" styleClass="button-outline" onAction="#update" maxWidth="Infinity" HBox.hgrow="ALWAYS"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/edit_green.png"/></image></ImageView></graphic></Button>
+                            <Button text="Hapus" styleClass="button-danger" onAction="#delete" maxWidth="Infinity" HBox.hgrow="ALWAYS"><graphic><ImageView fitWidth="16" fitHeight="16" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/trash_red.png"/></image></ImageView></graphic></Button>
+                        </HBox>
+                    </children>
+                </VBox>
+        <TableView fx:id="memberTable" styleClass="data-table" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" minWidth="360.0">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            <placeholder><Label text="Belum ada data untuk ditampilkan" styleClass="hint-text"/></placeholder>
+            <columns>
+                <TableColumn maxWidth="80.0" text="ID"><cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory></TableColumn>
+                <TableColumn  text="Nama"><cellValueFactory><PropertyValueFactory property="nama"/></cellValueFactory></TableColumn>
+                <TableColumn  text="No. HP"><cellValueFactory><PropertyValueFactory property="nomorTelepon"/></cellValueFactory></TableColumn>
+                <TableColumn text="Level"><cellValueFactory><PropertyValueFactory property="rewardLevelText"/></cellValueFactory></TableColumn>
+                <TableColumn maxWidth="100.0" text="Stamp"><cellValueFactory><PropertyValueFactory property="rewardProgress"/></cellValueFactory></TableColumn>
+            </columns>
+        </TableView>
+            </children>
+        </HBox>
+    </children>
+</VBox>

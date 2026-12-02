@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="login-page" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="main.java.controller.LoginFxController">
+    <padding><Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/></padding>
+    <children>
+        <StackPane styleClass="login-card" maxWidth="940.0" maxHeight="580.0" prefHeight="560.0">
+            <children>
+                <HBox fx:id="loginContainer" styleClass="login-container">
+                    <children>
+                        <VBox alignment="TOP_LEFT" spacing="14.0" HBox.hgrow="ALWAYS" minWidth="280.0" prefWidth="460.0" styleClass="login-brand-panel">
+                            <padding><Insets top="36.0" right="34.0" bottom="36.0" left="36.0"/></padding>
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                    <ImageView fitWidth="44.0" fitHeight="44.0" preserveRatio="true"><image><Image url="@images/logo_teaji.png"/></image></ImageView>
+                                    <VBox spacing="1.0">
+                                        <Label text="TEAJI" styleClass="login-brand"/>
+                                        <Label text="Tea Ordering System" styleClass="login-tagline"/>
+                                    </VBox>
+                                </HBox>
+                                <Region prefHeight="10.0"/>
+                                <Label text="Hellow!" styleClass="login-hero" wrapText="true"/>
+                                <Label text="Kelola menu, pesanan, member, dan reward Teaji dari satu tempat." styleClass="login-brand-copy" wrapText="true"/>
+                            </children>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" spacing="16.0" prefWidth="440.0" minWidth="340.0" maxWidth="440.0" styleClass="login-form-panel">
+                            <padding><Insets top="40.0" right="40.0" bottom="40.0" left="40.0"/></padding>
+                            <children>
+                                <VBox spacing="4.0">
+                                    <Label text="Selamat datang kembali" styleClass="login-form-title" wrapText="true"/>
+                                    <Label text="Masuk sebagai seller untuk mulai melayani pesanan." styleClass="login-subtitle" wrapText="true"/>
+                                </VBox>
+                                <Region prefHeight="4.0"/>
+                                <VBox spacing="6.0">
+                                    <Label text="Username" styleClass="field-heading"/>
+                                    <HBox styleClass="input-group">
+                                        <ImageView fitWidth="18" fitHeight="18" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/user_gray.png"/></image></ImageView>
+                                        <TextField fx:id="usernameField" promptText="Masukkan username" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                    </HBox>
+                                </VBox>
+                                <VBox spacing="6.0">
+                                    <Label text="Password" styleClass="field-heading"/>
+                                    <HBox styleClass="input-group">
+                                        <ImageView fitWidth="18" fitHeight="18" pickOnBounds="true" preserveRatio="true"><image><Image url="@images/icons/lock_gray.png"/></image></ImageView>
+                                        <PasswordField fx:id="passwordField" promptText="Masukkan password" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                    </HBox>
+                                </VBox>
+                                <Button fx:id="loginButton" text="Masuk" styleClass="button-primary, login-button" maxWidth="Infinity" onAction="#handleLogin"/>
+                                <Label fx:id="errorLabel" styleClass="error-text" wrapText="true"/>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </StackPane>
+    </children>
+</StackPane>
